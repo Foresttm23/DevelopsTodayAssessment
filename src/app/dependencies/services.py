@@ -9,6 +9,7 @@ from src.app.dependencies.repositories import (
 )
 from src.app.services.place_service import ProjectPlaceService
 from src.app.services.project_service import ProjectService
+from src.app.core.config import get_settings
 
 
 def get_project_place_service(
@@ -26,7 +27,6 @@ def get_project_place_service(
     Returns:
         An instance of ProjectPlaceService.
     """
-    from src.app.core.config import get_settings
 
     settings = get_settings()
     return ProjectPlaceService(
