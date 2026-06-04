@@ -5,6 +5,7 @@ import uvicorn
 from fastapi import FastAPI
 from loguru import logger
 
+from src.app.api.v1 import api_router
 from src.app.core.config import get_settings
 from src.app.core.exceptions.definitions import SERVICE_ERROR_MAP
 from src.app.core.exceptions.handler import global_exception_handler
@@ -40,6 +41,8 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 global_exception_handler(app, service_error_map=SERVICE_ERROR_MAP)
+
+app.include_router(api_router, prefix="/api/v1")
 
 
 def main() -> None:
