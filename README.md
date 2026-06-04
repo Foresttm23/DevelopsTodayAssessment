@@ -1,9 +1,12 @@
 # Travel Planner API
 
+[![Postman Link](https://img.shields.io/badge/Postman-Collection-orange?style=flat-square&logo=postman)](https://documenter.getpostman.com/view/54762875/2sBXwpPXFr)
+
 ## Documentation & API Reference
 
 Before building or running the application, you can refer to the following official resources:
 
+* **Postman Collection**: [Postman API Documentation](https://documenter.getpostman.com/view/54762875/2sBXwpPXFr)
 * **Interactive API Reference Documentation**:
   See [FastAPI - Swagger UI.pdf](file:///c:/Users/2006m/PycharmProjects/DevelopsTodayAssessment/FastAPI%20-%20Swagger%20UI.pdf) (
   Local workspace link: [FastAPI - Swagger UI.pdf](FastAPI%20-%20Swagger%20UI.pdf))
