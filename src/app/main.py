@@ -6,8 +6,10 @@ from fastapi import FastAPI
 from loguru import logger
 
 from src.app.core.config import get_settings
+from src.app.core.exceptions.definitions import SERVICE_ERROR_MAP
 from src.app.core.exceptions.handler import global_exception_handler
 from src.app.core.logging.setup import setup_logging
+from src.app.infra.database.session import close_db, init_db
 from src.app.infra.httpx_client import close_httpx, init_httpx
 
 
@@ -18,6 +20,7 @@ async def lifespan(app: FastAPI):
     # Startup
     logger.info("Startup")
     settings = get_settings()
+    init_db(settings.DATABASE_URL)
     init_httpx(
         timeout=httpx.Timeout(settings.HTTPX_TIMEOUT_SECONDS),
         limits=httpx.Limits(
@@ -31,11 +34,12 @@ async def lifespan(app: FastAPI):
     # Shutdown
     logger.info("Shutdown")
     await close_httpx()
+    await close_db()
 
 
 app = FastAPI(lifespan=lifespan)
 
-global_exception_handler(app, service_error_map=None)
+global_exception_handler(app, service_error_map=SERVICE_ERROR_MAP)
 
 
 def main() -> None:
