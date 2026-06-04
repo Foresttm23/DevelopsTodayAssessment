@@ -7,7 +7,7 @@ class OrchestratorSettings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="", extra="ignore")
 
     # External API
-    EXTERNAL_API_BASE_URL: str = "https://api.artic.edu/api/v1/artworks/search"
+    EXTERNAL_API_BASE_URL: str = "https://api.artic.edu/api/v1/artworks"
 
     # HTTPX Client settings.py
     HTTPX_TIMEOUT_SECONDS: int = 60
