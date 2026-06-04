@@ -4,10 +4,19 @@ import uuid
 from datetime import datetime
 from uuid import uuid4
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, String, Text, UniqueConstraint
+from sqlalchemy import (
+    Boolean,
+    DateTime,
+    Enum,
+    ForeignKey,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from src.app.core.names import ProjectStatus
 from src.app.infra.database.base import CreatedAtMixin, OrchestratorBase, UpdatedAtMixin
 
 
@@ -29,7 +38,11 @@ class Project(OrchestratorBase, CreatedAtMixin, UpdatedAtMixin):
     start_date: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
-    status: Mapped[str] = mapped_column(String(20), nullable=False, default="active")
+    status: Mapped[ProjectStatus] = mapped_column(
+        Enum(ProjectStatus, native_enum=False),
+        nullable=False,
+        default=ProjectStatus.ACTIVE,
+    )
 
     # One-to-many relationship to ProjectPlace
     places: Mapped[list["ProjectPlace"]] = relationship(
@@ -68,4 +81,3 @@ class ProjectPlace(OrchestratorBase, CreatedAtMixin, UpdatedAtMixin):
     project: Mapped[Project] = relationship(
         "Project", back_populates="places", lazy="joined"
     )
-
