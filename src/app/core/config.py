@@ -6,6 +6,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class OrchestratorSettings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="", extra="ignore")
 
+    # External API
+    EXTERNAL_API_BASE_URL: str = "https://api.artic.edu/api/v1/artworks/search"
+
     # HTTPX Client settings.py
     HTTPX_TIMEOUT_SECONDS: int = 60
     HTTPX_MAX_CONNECTIONS: int = 100
